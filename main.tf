@@ -22,7 +22,7 @@ module "iam" {
 module "lambda" {
   source       = "./modules/lambda"
   role_arn     = module.iam.lambda_role_arn
-  bucket_name  = var.bucket_name
+  bucket_name  = module.s3.bucket_id
   api_base_url = var.api_base_url
 }
 
@@ -32,7 +32,7 @@ module "bronze_to_silver" {
   job_name        = "bronze-to-silver-new-ismaeel"
   script_filename = "bronze_to_silver.py"
   role_arn        = module.iam.glue_role_arn
-  bucket_name     = var.bucket_name
+  bucket_name = module.s3.bucket_id
 }
 
 module "silver_to_gold" {
@@ -40,7 +40,7 @@ module "silver_to_gold" {
   job_name        = "silver-to-gold-new-ismaeel"
   script_filename = "silver_to_gold.py"
   role_arn        = module.iam.glue_role_arn
-  bucket_name     = var.bucket_name
+  bucket_name = module.s3.bucket_id
 }
 
 # ── Glue Crawler ──
