@@ -42,7 +42,7 @@ pipeline {
             steps {
                 sh '''
                     echo "Triggering pipeline smoke test..."
-                    STATE_MACHINE_ARN=$(cd terraform && terraform output -raw state_machine_arn)
+                    STATE_MACHINE_ARN=$(terraform output -raw state_machine_arn)
                     aws stepfunctions start-execution \\
                       --state-machine-arn $STATE_MACHINE_ARN \\
                       --region $AWS_REGION \\
