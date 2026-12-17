@@ -14,29 +14,25 @@ pipeline {
         stage('Validate') {
             steps {
                 sh 'python3 -m pytest tests/ -v'
-                dir('terraform') {
-                    sh 'terraform init -backend=false'
-                    sh 'terraform validate'
-                }
+                sh 'terraform init -backend=false'
+                sh 'terraform validate'
                 echo 'Validation passed'
             }
         }
 
         stage('Terraform Plan') {
             steps {
-                dir('terraform') {
-                    sh 'terraform init'
-                    sh 'terraform plan -out=tfplan'
-                }
+                sh 'terraform init -input=false'
+                sh 'terraform plan -input=false -out=tfplan'
             }
         }
 
         stage('Terraform Apply') {
             when { branch 'main' }
             steps {
-                dir('terraform') {
-                    sh 'terraform apply -auto-approve tfplan'
-                }
+
+                sh 'terraform apply -auto-approve tfplan'
+
                 echo 'Infrastructure deployed to AWS!'
             }
         }
