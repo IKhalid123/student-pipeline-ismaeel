@@ -1,0 +1,5 @@
+sso_profile        = "ismaeel_sso_session"
+bucket_name        = "student-data-pipeline-new-ismaeel"
+api_base_url       = "http://35.179.174.64:5000"
+notification_email = "ismaeel.khalid@informationtechconsultants.co.uk"
+project_name = "new-student-pipeline-ismaeel"
