@@ -2,6 +2,8 @@ resource "aws_sfn_state_machine" "this" {
   name     = "student-pipeline-orchestrator-new-ismaeel"
   role_arn = var.role_arn
 
+#this is a chnage
+
   definition = jsonencode({
     Comment = "Student Data Pipeline"
     StartAt = "IngestData"
