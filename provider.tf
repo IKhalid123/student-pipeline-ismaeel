@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.10"
+  required_version = ">= 1.0"
 
   required_providers {
     aws = {
@@ -9,12 +9,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "student-pipeline-tfstate-ismaeel"
-    key          = "student-pipeline/terraform.tfstate"
-    region       = "eu-west-2"
-    profile      = "ismaeel_sso_session"
-    use_lockfile = true
-    encrypt      = true
+    bucket  = "student-pipeline-tfstate-ismaeel"
+    key     = "student-pipeline/terraform.tfstate"
+    region  = "eu-west-2"
+    profile = "ismaeel_sso_session"
+    encrypt = true
   }
 }
 
